@@ -13,9 +13,6 @@ dependencies {
 }
 
 repositories {
-	maven {
-		name = "NeoForged";
-		url = "https://maven.neoforged.net/releases/" }
 	maven { url = "https://maven.fabricmc.net/" }
 
 }
@@ -25,7 +22,7 @@ repositories {
 //}
 
 neoForge {
-	version = "26.1.2.78"
+	version = "${project.min_shit_loader_version}"
 	accessTransformers {
 		from file('src/main/resources/META-INF/accesstransformer.cfg')
 	}
