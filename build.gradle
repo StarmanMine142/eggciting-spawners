@@ -1,0 +1,65 @@
+plugins {
+//	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'java'
+	id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+dependencies {
+//	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+repositories {
+	maven {
+		name = "NeoForged";
+		url = "https://maven.neoforged.net/releases/" }
+	maven { url = "https://maven.fabricmc.net/" }
+
+}
+
+//loom {
+//	accessWidenerPath = file("src/main/resources/eggciting_spawners.accesswidener")
+//}
+
+neoForge {
+	version = "26.1.2.78"
+	accessTransformers {
+		from file('src/main/resources/META-INF/accesstransformer.cfg')
+	}
+}
+
+def resourceTargets = [
+		"mod_version": mod_version,
+		"mod_id": mod_id,
+		"mod_name": mod_name,
+		"mod_description": mod_description,
+		"mod_license": mod_license,
+		"minecraft_version": minecraft_version,
+		"min_minecraft_version": min_minecraft_version,
+		"min_loader_version": min_loader_version,
+		"java_version": java_version,
+		"min_shit_loader_version": min_shit_loader_version,
+]
+
+processResources {
+	inputs.properties(resourceTargets)
+
+	filesMatching(["fabric.mod.json", "META-INF/neoforge.mods.toml"]) {
+		expand resourceTargets
+	}
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
