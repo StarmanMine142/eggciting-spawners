@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "net.eggciting_spawners.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"SpawnerRenderStateMixin",
+		"SpawnerRendererMixin",
+		"TrialSpawnerBlockEntityMixin",
+		"TrialSpawnerRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
